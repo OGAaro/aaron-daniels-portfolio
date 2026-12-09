@@ -294,3 +294,9 @@ p { margin: 0; }
 /* Home icon button (top left) */
 .logo { width: 48px; height: 48px; justify-content: center; filter: drop-shadow(0 0 6px rgba(217, 192, 138, .55)); }
 .logo:hover { filter: drop-shadow(0 0 10px rgba(217, 192, 138, .9)); }
+
+/* "Go to the menu" feedback: a short gold pulse around the menu window */
+.menu.flash { animation: flash 1.2s steps(4) 1; }
+@keyframes flash { 0%, 50% { outline: 4px solid var(--gold); outline-offset: 4px; } 100% { outline: 4px solid transparent; outline-offset: 4px; } }
+:root[data-motion='off'] .menu.flash { animation: none !important; outline: 4px solid var(--gold); outline-offset: 4px; }
+.menu:not(.flash) { outline: none; }

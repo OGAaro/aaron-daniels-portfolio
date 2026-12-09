@@ -116,7 +116,7 @@ function Dialogue({ lines, onDone }) {
       </p>
       <p className="sr-only" aria-live="polite">{line}</p>
       <button type="button" className="dlg-next" onClick={e => { e.stopPropagation(); next(); }}>
-        {i < lines.length - 1 ? 'Next' : 'Open menu'} <span className="blink" aria-hidden="true">▼</span>
+        {i < lines.length - 1 ? 'Next' : 'Go to the menu'} <span className="blink" aria-hidden="true">{i < lines.length - 1 ? '▼' : '▶'}</span>
       </button>
     </div>
   );
@@ -504,7 +504,17 @@ export default function App() {
     setTimeout(() => menuRefs.current[lastView.current]?.focus(), 0);
   }, []);
 
-  const focusMenu = () => menuRefs.current[menu[0].id]?.focus();
+  // "Go to the menu": scroll the menu into view (it sits below the screen on phones),
+  // flash it so the click has a visible result, and put the cursor on the first item.
+  const navRef = useRef(null);
+  const focusMenu = () => {
+    const nav = navRef.current;
+    nav?.scrollIntoView({ block: 'nearest', behavior: reduced() ? 'auto' : 'smooth' });
+    nav?.classList.remove('flash');
+    void nav?.offsetWidth;
+    nav?.classList.add('flash');
+    menuRefs.current[menu[0].id]?.focus({ preventScroll: true, focusVisible: true });
+  };
 
   useEffect(() => {
     if (view !== 'home') {
@@ -580,7 +590,7 @@ export default function App() {
           )}
         </section>
 
-        <nav className="menu win" aria-label="Main menu" onKeyDown={onMenuKey}>
+        <nav ref={navRef} className="menu win" aria-label="Main menu" onKeyDown={onMenuKey}>
           <p className="menu-title">MENU</p>
           <ul>
             {menu.map(m => (
