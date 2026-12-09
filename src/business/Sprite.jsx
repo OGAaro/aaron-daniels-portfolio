@@ -4,6 +4,8 @@
 const PAL = {
   k: '#1b0f10', // outline
   b: '#f2e9dc', // bone
+  c: '#8a5a3c', // brown skin (Coach PAM)
+  e: '#a8714b', // lighter brown highlight
   r: '#b23a3a', // crimson
   d: '#6e1f22', // deep crimson
   g: '#d9c08a', // gold
@@ -18,16 +20,16 @@ const SPRITES = {
     '.....kkkkkk.....',
     '....krrrrrrk....',
     '...krrrrrrrrkkk.',
-    '...kbbbbbbbbk...',
-    '...kbkkkkkkbk...',
-    '...kbkswkswbk...',
-    '...kbkkkkkkbk...',
-    '...kbbbrrbbbk...',
-    '....kbbbbbbk....',
+    '...keccccccck...',
+    '...kckkcckkck...',
+    '...kcwkccwkck...',
+    '...kcccccccck...',
+    '...kcccrrccck...',
+    '....kcccccck....',
     '.....kkkkkk.....',
     '....krrrrrrk....',
-    '...kbkrggrkbk...',
-    '...kbkrrrrkbk...',
+    '...kckrggrkck...',
+    '...kckrrrrkck...',
     '....kkrkkrkk....',
     '.....kk..kk.....',
   ],
@@ -36,16 +38,16 @@ const SPRITES = {
     '.....kkkkkk.....',
     '....krrrrrrk....',
     '...krrrrrrrrkkk.',
-    '...kbbbbbbbbk...',
-    '...kbkkkkkkbk...',
-    '...kbkkkkkkbk...',
-    '...kbkkkkkkbk...',
-    '...kbbbrrbbbk...',
-    '....kbbbbbbk....',
+    '...keccccccck...',
+    '...kckkcckkck...',
+    '...kcccccccck...',
+    '...kckkcckkck...',
+    '...kcccrrccck...',
+    '....kcccccck....',
     '.....kkkkkk.....',
     '....krrrrrrk....',
-    '...kbkrggrkbk...',
-    '...kbkrrrrkbk...',
+    '...kckrggrkck...',
+    '...kckrrrrkck...',
     '....kkrkkrkk....',
     '.....kk..kk.....',
   ],
