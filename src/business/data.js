@@ -179,7 +179,7 @@ export const player = {
     { name: 'SQL & databases', pct: 97 },
     { name: 'ETL & pipelines', pct: 93 },
     { name: 'Python & data engineering', pct: 90 },
-    { name: 'Cloud (Azure & AWS)', pct: 88 },
+    { name: 'Cloud (Azure, AWS & GCP)', pct: 88 },
     { name: 'Agentic AI', pct: 85 },
     { name: 'Front-end & React', pct: 85 },
   ],
