@@ -14,7 +14,7 @@ export const contact = {
 
 // Guide character lines on the home screen.
 export const intro = [
-  "Welcome to the field! I'm Coach PAM. Aaron asked me to walk you through the playbook.",
+  "Welcome! I'm Coach PAM. Aaron asked me to walk you through the playbook.",
   'Aaron has 9+ seasons of experience connecting systems, automating busywork, and shipping software people actually use.',
   'Pick a play from the menu. Arrow keys, a click, or a tap all work.',
   "When you're ready, head to KICKOFF and tell us about your project.",
