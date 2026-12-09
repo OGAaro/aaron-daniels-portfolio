@@ -555,7 +555,6 @@ export default function App() {
           <Sprite name="home" size={36} />
         </a>
         <nav className="hud-links" aria-label="Site">
-          <a href={PORTFOLIO}>Portfolio</a>
           <button className="motion" aria-pressed={motion} onClick={() => setMotion(v => !v)}>
             Animations: {motion ? 'on' : 'off'}
           </button>
@@ -612,7 +611,6 @@ export default function App() {
         {contact.email && <a href={`mailto:${contact.email}`}>{contact.email}</a>}
         {contact.linkedin && <a href={contact.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>}
         <span>{contact.base}</span>
-        <a href={PORTFOLIO}>Full portfolio</a>
         <a href="#accessibility">Accessibility</a>
       </footer>
     </div>
