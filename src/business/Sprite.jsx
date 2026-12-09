@@ -13,7 +13,7 @@ const PAL = {
 };
 
 const SPRITES = {
-  bit: [
+  pam: [
     '.......kk.......',
     '.......gk.......',
     '.....kkkkkk.....',
@@ -31,7 +31,7 @@ const SPRITES = {
     '....kkrkkrkk....',
     '.....kk..kk.....',
   ],
-  bitBlink: [
+  pamBlink: [
     '.......kk.......',
     '.......gk.......',
     '.....kkkkkk.....',

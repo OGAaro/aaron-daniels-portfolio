@@ -2,10 +2,14 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Sprite from './Sprite';
 import { contact, intro, menu, quests, adventures, route, testimonials, player } from './data';
 
-const VIEWS = menu.map(m => m.id);
+const A11Y = { id: 'accessibility', label: 'ACCESSIBILITY', hint: 'Statement', icon: 'shield' };
+const VIEWS = [...menu.map(m => m.id), A11Y.id];
 const PORTFOLIO = 'portfolio/';
+const MOTION_KEY = 'adjr-motion';
+// Motion is off when the OS asks for reduced motion, or when the visitor turns it off on the site.
 const reduced = () =>
-  typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  typeof window !== 'undefined' &&
+  (document.documentElement.dataset.motion === 'off' || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
 
 function viewFromHash() {
   const h = window.location.hash.slice(1);
@@ -78,9 +82,9 @@ function Dialogue({ lines, onDone }) {
 
   useEffect(() => {
     if (done) return undefined;
-    const t = setTimeout(() => setN(v => v + 2), 28);
+    const t = setTimeout(() => setN(v => (reduced() ? line.length : v + 2)), 28);
     return () => clearTimeout(t);
-  }, [n, done]);
+  }, [n, done, line.length]);
 
   const next = () => {
     if (!done) return setN(line.length);
@@ -92,7 +96,7 @@ function Dialogue({ lines, onDone }) {
 
   return (
     <div className="dlg win" onClick={next}>
-      <div className="dlg-name">BIT</div>
+      <div className="dlg-name">PAM</div>
       <p className="dlg-text" aria-hidden="true">
         {line.slice(0, n)}
         <span className="ghost">{line.slice(n)}</span>
@@ -128,7 +132,7 @@ function Home({ go, focusMenu }) {
         </div>
       </div>
       <div className="guide">
-        <Sprite name={blink ? 'bitBlink' : 'bit'} size={96} className="bob" title="BIT, the site's robot guide" />
+        <Sprite name={blink ? 'pamBlink' : 'pam'} size={96} className="bob" title="PAM, the site's robot guide" />
       </div>
       <Dialogue lines={intro} onDone={focusMenu} />
     </div>
@@ -175,8 +179,8 @@ function QuestsPanel({ go }) {
           </button>
         ))}
       </div>
-      <article className="qdetail win" id="quest-detail" role="tabpanel" aria-labelledby={`qt-${q.id}`}>
-        <h3>{q.name}</h3>
+      <div className="qdetail win" id="quest-detail" role="tabpanel" aria-labelledby={`qt-${q.id}`}>
+        <h2>{q.name}</h2>
         <dl>
           <dt>Objective</dt>
           <dd>{q.objective}</dd>
@@ -189,7 +193,7 @@ function QuestsPanel({ go }) {
         </dl>
         <p className="chips">{q.skills.map(s => <span key={s}>{s}</span>)}</p>
         <button className="btn btn-hot" onClick={() => go('save', q.service)}>▶ Accept this quest</button>
-      </article>
+      </div>
     </div>
   );
 }
@@ -200,7 +204,7 @@ function LogPanel() {
       {adventures.map(a => (
         <li key={a.title} className="win entry">
           <p className="tag">{a.quest}</p>
-          <h3>{a.title}</h3>
+          <h2>{a.title}</h2>
           <p className="where">{a.where}</p>
           <p>{a.text}</p>
           <p className="reward"><Sprite name="gem" size={14} /> <span><b>Reward:</b> {a.reward}</span></p>
@@ -218,7 +222,7 @@ function RoutePanel({ go }) {
           <li key={r.name} className="stop">
             <span className="node"><Sprite name={r.icon} size={28} /></span>
             <div className="win">
-              <h3><span className="sr-only">Step {i + 1}: </span>{r.name}</h3>
+              <h2><span className="sr-only">Step {i + 1}: </span>{r.name}</h2>
               <p>{r.text}</p>
             </div>
           </li>
@@ -271,7 +275,7 @@ function PlayerPanel() {
         <div className="pc-top">
           <div className="avatar"><PixelPortrait /></div>
           <div>
-            <h3>{player.name}</h3>
+            <h2>{player.name}</h2>
             <p className="cls">{player.cls}</p>
             <p className="lv">LV {player.level} <small>years in the field</small></p>
             <p className="where">{contact.base}</p>
@@ -282,7 +286,7 @@ function PlayerPanel() {
         <a className="btn btn-hot" href={PORTFOLIO}>Open full portfolio ▶</a>
       </section>
       <section className="win">
-        <h3>Stats</h3>
+        <h2>Stats</h2>
         <ul className="stats">
           {player.stats.map(s => (
             <li key={s.name}>
@@ -293,7 +297,7 @@ function PlayerPanel() {
             </li>
           ))}
         </ul>
-        <h3>Badges</h3>
+        <h2>Badges</h2>
         <ul className="badges">
           {player.badges.map(b => (
             <li key={b.name}>
@@ -307,12 +311,86 @@ function PlayerPanel() {
   );
 }
 
+const ariaFor = (k, errors, hint) => ({
+  'aria-required': true,
+  'aria-invalid': errors[k] ? true : undefined,
+  'aria-describedby': [hint && `h-${k}`, errors[k] && `e-${k}`].filter(Boolean).join(' ') || undefined,
+});
+
+function Field({ id, label, req, hint, error, children }) {
+  return (
+    <div className={`field ${error ? 'has-err' : ''}`}>
+      <label htmlFor={`f-${id}`}>{label}{req && <span className="req" aria-hidden="true"> *</span>}</label>
+      {hint && <span className="hint" id={`h-${id}`}>{hint}</span>}
+      {children}
+      {error && <span className="err" id={`e-${id}`}>{error}</span>}
+    </div>
+  );
+}
+
+function A11yPanel({ go }) {
+  return (
+    <div className="win a11y">
+      <h2>Our commitment</h2>
+      <p>
+        {contact.business} wants this site to work for everyone, including people who use screen readers, keyboards,
+        switch devices, voice control, magnification, or who are sensitive to motion. We aim to meet the{' '}
+        <a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noreferrer">Web Content Accessibility Guidelines (WCAG) 2.2, Level AA</a>.
+      </p>
+      <h2>What we have done</h2>
+      <ul>
+        <li>Everything works with a keyboard: arrow keys move through menus, Enter selects, and Esc goes back.</li>
+        <li>A "Skip to content" link, clear headings, and labeled page regions for screen readers.</li>
+        <li>Text and controls meet AA color contrast, and focus is always visible.</li>
+        <li>An Animations switch at the top of every screen, and animations stay off if your device asks for reduced motion.</li>
+        <li>The game art is decorative and hidden from screen readers; all information is in real text.</li>
+        <li>Form fields have visible labels, and errors are announced and explained in words.</li>
+        <li>Pages reflow on small screens and when zoomed to 400%.</li>
+        <li>We check pages with automated tools (axe) and by hand with a keyboard and screen reader.</li>
+      </ul>
+      <h2>Known limitations</h2>
+      <ul>
+        <li>The separate portfolio page is being reviewed against the same standard.</li>
+        <li>Links to other websites go to content we don't control.</li>
+      </ul>
+      <h2>Feedback</h2>
+      <p>
+        If anything on this site is hard to use, please tell us and we will fix it or get you the information another way.
+        {contact.email
+          ? <> Email <a href={`mailto:${contact.email}`}>{contact.email}</a>{contact.phone && <> or call <a href={contact.phoneHref}>{contact.phone}</a></>}.</>
+          : ' Use the contact form, or the email address listed there once it is published.'}{' '}
+        We aim to respond within 2 business days.
+      </p>
+      <button className="btn btn-hot" onClick={() => go('save')}>Report a problem</button>
+      <p className="where">Last reviewed: December 2026</p>
+    </div>
+  );
+}
+
 function SavePanel({ preset }) {
   const [sent, setSent] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [errors, setErrors] = useState({});
+  const formRef = useRef(null);
+  const validate = f => {
+    const er = {};
+    if (!String(f.get('name')).trim()) er.name = 'Enter your name.';
+    const em = String(f.get('email')).trim();
+    if (!em) er.email = 'Enter your email address.';
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) er.email = 'Enter an email address like name@example.com.';
+    if (!String(f.get('msg')).trim()) er.msg = 'Tell me a little about your project.';
+    return er;
+  };
   const submit = e => {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
+    const er = validate(f);
+    setErrors(er);
+    if (Object.keys(er).length) {
+      setSent(false);
+      formRef.current?.querySelector(`[name="${Object.keys(er)[0]}"]`)?.focus();
+      return;
+    }
     const subject = `New quest: ${f.get('kind')} (${f.get('name')})`;
     const body = [
       `Name: ${f.get('name')}`,
@@ -330,18 +408,26 @@ function SavePanel({ preset }) {
   };
   return (
     <div className="save">
-      <form className="win form" onSubmit={submit}>
-        <h3>Tell me about your quest</h3>
-        <label>Your name<input name="name" required autoComplete="name" /></label>
-        <label>Email<input name="email" type="email" required autoComplete="email" /></label>
-        <label>Organization <small>(optional)</small><input name="org" autoComplete="organization" /></label>
-        <label>Quest type
-          <select name="kind" defaultValue={preset || quests[0].service}>
+      <form className="win form" onSubmit={submit} noValidate ref={formRef} aria-labelledby="form-title">
+        <h2 id="form-title">Tell me about your quest</h2>
+        <p className="req-note">Fields marked <span aria-hidden="true">*</span><span className="sr-only">with an asterisk</span> are required.</p>
+        {Object.keys(errors).length > 0 && (
+          <div className="err-sum" role="alert">
+            {Object.keys(errors).length === 1 ? 'There is 1 problem' : `There are ${Object.keys(errors).length} problems`} with the form:
+            <ul>{Object.entries(errors).map(([k, m]) => <li key={k}><a href={`#f-${k}`} onClick={ev => { ev.preventDefault(); document.getElementById(`f-${k}`)?.focus(); }}>{m}</a></li>)}</ul>
+          </div>
+        )}
+        <Field id="name" label="Your name" req error={errors.name}><input id="f-name" name="name" autoComplete="name" {...ariaFor('name', errors)} /></Field>
+        <Field id="email" label="Email" req error={errors.email}><input id="f-email" name="email" type="email" autoComplete="email" {...ariaFor('email', errors)} /></Field>
+        <Field id="org" label="Organization" hint="Optional"><input id="f-org" name="org" autoComplete="organization" aria-describedby="h-org" /></Field>
+        <Field id="kind" label="Quest type">
+          <select id="f-kind" name="kind" defaultValue={preset || quests[0].service}>
             {quests.map(q => <option key={q.id}>{q.service}</option>)}
-            <option>Something else</option>
           </select>
-        </label>
-        <label>What's going on?<textarea name="msg" rows={4} required placeholder="The problem, rough timeline, and anything I should know." /></label>
+        </Field>
+        <Field id="msg" label="What's going on?" req error={errors.msg} hint="The problem, rough timeline, and anything I should know.">
+          <textarea id="f-msg" name="msg" rows={4} {...ariaFor('msg', errors, true)} />
+        </Field>
         <button className="btn btn-hot" type="submit">▶ Save &amp; send</button>
         {sent && (
           <p className="saved" role="status">
@@ -352,7 +438,7 @@ function SavePanel({ preset }) {
         )}
       </form>
       <aside className="win direct">
-        <h3>Or reach me directly</h3>
+        <h2>Or reach me directly</h2>
         <ul>
           <li><b>Email</b> {contact.email ? <><a href={`mailto:${contact.email}`}>{contact.email}</a> <button type="button" className="mini" onClick={copy}>{copied ? 'Copied' : 'Copy'}</button></> : <span className="ph">Business email coming soon</span>}</li>
           <li><b>Phone</b> {contact.phone ? <a href={contact.phoneHref}>{contact.phone}</a> : <span className="ph">Phone coming soon</span>}</li>
@@ -377,6 +463,14 @@ export default function App() {
   const menuRefs = useRef({});
   const headRef = useRef(null);
   const lastView = useRef('quests');
+
+  const [motion, setMotion] = useState(() => {
+    try { return localStorage.getItem(MOTION_KEY) !== 'off'; } catch { return true; }
+  });
+  useEffect(() => {
+    document.documentElement.dataset.motion = motion ? 'on' : 'off';
+    try { localStorage.setItem(MOTION_KEY, motion ? 'on' : 'off'); } catch { /* storage unavailable */ }
+  }, [motion]);
 
   useEffect(() => {
     const on = () => setView(viewFromHash());
@@ -404,13 +498,15 @@ export default function App() {
       headRef.current?.focus({ preventScroll: true });
       if (window.innerWidth < 900) headRef.current?.scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' });
     }
-    const m = menu.find(x => x.id === view);
+    const m = [...menu, A11Y].find(x => x.id === view);
     document.title = m ? `${m.label} · ${contact.business}` : `${contact.business} · IT consulting by Aaron Daniels Jr.`;
   }, [view]);
 
   useEffect(() => {
     const on = e => {
-      if (e.key === 'Escape' && view !== 'home') back();
+      if (e.key !== 'Escape' || view === 'home') return;
+      if (e.target.closest?.('input, textarea, select')) return; // never lose form text
+      back();
     };
     window.addEventListener('keydown', on);
     return () => window.removeEventListener('keydown', on);
@@ -427,7 +523,7 @@ export default function App() {
     if (nx !== null) { e.preventDefault(); menuRefs.current[ids[nx]]?.focus(); }
   };
 
-  const cur = menu.find(m => m.id === view);
+  const cur = [...menu, A11Y].find(m => m.id === view);
   const panels = {
     quests: <QuestsPanel go={go} />,
     log: <LogPanel />,
@@ -435,6 +531,7 @@ export default function App() {
     guild: <GuildPanel />,
     player: <PlayerPanel />,
     save: <SavePanel preset={preset} key={preset} />,
+    accessibility: <A11yPanel go={go} />,
   };
 
   return (
@@ -447,22 +544,25 @@ export default function App() {
         </a>
         <nav className="hud-links" aria-label="Site">
           <a href={PORTFOLIO}>Portfolio</a>
+          <button className="motion" aria-pressed={motion} onClick={() => setMotion(v => !v)}>
+            Animations: {motion ? 'on' : 'off'}
+          </button>
           <button className="btn btn-hot sm" onClick={() => go('save')}>▶ Start a quest</button>
         </nav>
       </header>
 
       <main className="stage">
-        <section id="screen" className={`screen ${view === 'home' ? 'is-home' : 'is-panel'}`} aria-label={cur ? cur.label : 'Home'}>
+        <section id="screen" tabIndex={-1} className={`screen ${view === 'home' ? 'is-home' : 'is-panel'}`} aria-label={cur ? cur.label : 'Home'}>
           {view === 'home' ? (
             <Home go={go} focusMenu={focusMenu} />
           ) : (
             <div className="panel">
               <div className="panel-head">
                 <button className="btn btn-ghost sm" onClick={back}>◀ Back <small>Esc</small></button>
-                <h2 ref={headRef} tabIndex={-1}>
+                <h1 ref={headRef} tabIndex={-1}>
                   <Sprite name={cur.icon} size={26} /> {cur.label}
                   <small>{cur.hint}</small>
-                </h2>
+                </h1>
               </div>
               {panels[view]}
             </div>
@@ -501,6 +601,7 @@ export default function App() {
         {contact.linkedin && <a href={contact.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>}
         <span>{contact.base}</span>
         <a href={PORTFOLIO}>Full portfolio</a>
+        <a href="#accessibility">Accessibility</a>
       </footer>
     </div>
   );

@@ -14,7 +14,7 @@ export const contact = {
 
 // Guide character lines on the home screen.
 export const intro = [
-  "Hey, traveler! I'm BIT. Aaron sent me to show you around.",
+  "Hey, traveler! I'm PAM. Aaron sent me to show you around.",
   'Aaron has spent 9+ years connecting systems, automating busywork, and shipping software people actually use.',
   'Pick something from the menu. Arrow keys, a click, or a tap all work.',
   "When you're ready, head to the SAVE POINT and tell us about your quest.",
