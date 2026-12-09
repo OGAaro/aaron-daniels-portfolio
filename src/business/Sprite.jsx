@@ -66,7 +66,7 @@ const SPRITES = {
   whistle: ['........', '..kkkkkk', 'kkbbbbbk', 'kbbkkbbk', 'kbbkkbbk', 'kkbbbbk.', '.kkkkk..', '........'],
   trophy: ['.kkkkkk.', 'kkgwggkk', 'k.gggg.k', '.kggggk.', '..kggk..', '...kk...', '..kggk..', '.kkkkkk.'],
   ball: ['..kkkk..', '.krrrrk.', 'krrbrrrk', 'krbbbrrk', 'krrbrrrk', 'krrrrbrk', '.krrrrk.', '..kkkk..'],
-  home: ['...kk...', '..krrk..', '.krrrrk.', 'krrrrrrk', '.kbbbbk.', '.kbkkbk.', '.kbkkbk.', '.kkkkkk.'],
+  home: ['...gg...', '..gggg..', '.gggggg.', 'gggggggg', '.bbbbbb.', '.bbrrbb.', '.bbrrbb.', '.bbrrbb.'],
   medal: ['.kk..kk.', '.kr..rk.', '..krrk..', '..kkkk..', '.kxxxxk.', 'kxxwxxxk', 'kxxxxxxk', '.kkkkkk.'],
 };
 

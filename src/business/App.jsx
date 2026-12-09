@@ -552,7 +552,7 @@ export default function App() {
       <a className="skip" href="#screen">Skip to content</a>
       <header className="hud">
         <a className="logo" href="./" aria-label="Home" title="Home" onClick={e => { e.preventDefault(); back(); }}>
-          <Sprite name="home" size={32} />
+          <Sprite name="home" size={36} />
         </a>
         <nav className="hud-links" aria-label="Site">
           <a href={PORTFOLIO}>Portfolio</a>
