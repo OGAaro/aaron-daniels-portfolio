@@ -290,3 +290,7 @@ p { margin: 0; }
 .a11y .btn { justify-self: start; }
 .motion, .hud .btn { white-space: nowrap; }
 @media (max-width: 600px) { .hud-links { flex-wrap: wrap; } }
+
+/* Home icon button (top left) */
+.logo { width: 48px; height: 48px; justify-content: center; background: var(--bone); border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+.logo:hover { background: var(--bone2); }
