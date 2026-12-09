@@ -1,7 +1,7 @@
 /*
-  VOICE   playful but trustworthy: a handheld RPG menu that still reads like a consultancy
-  IDEA    the site is a game's pause menu; every service is a quest you can accept
-  PICTURE original pixel night skyline with PAM, a small robot guide, and a dialogue box
+  VOICE   playful but trustworthy: a retro sports game menu that still reads like a consultancy
+  IDEA    the site is a sports game's menu; every service is a play you can run
+  PICTURE original pixel night stadium with Coach PAM, a small robot in a cap, and a dialogue box
   COLOUR  oxblood night ground (from the portfolio brand), bone windows, crimson + gold accents
   TYPE    Pixelify Sans for game chrome, DM Sans for anything longer than a line
   LAYOUT  game screen left, menu window right; stacks to screen, then menu, under 900px
@@ -288,3 +288,5 @@ p { margin: 0; }
 .a11y h2 { font-size: 22px; margin: 8px 0 0; }
 .a11y ul { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
 .a11y .btn { justify-self: start; }
+.motion, .hud .btn { white-space: nowrap; }
+@media (max-width: 600px) { .hud-links { flex-wrap: wrap; } }

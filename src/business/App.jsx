@@ -16,7 +16,7 @@ function viewFromHash() {
   return VIEWS.includes(h) ? h : 'home';
 }
 
-/* ── Night skyline, drawn once from a seeded generator ─────────────────── */
+/* ── Night stadium under a city skyline, drawn once from a seeded generator ─────────────────── */
 function makeSkyline() {
   let seed = 7;
   const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
@@ -67,8 +67,21 @@ function Skyline() {
           ))}
         </g>
       ))}
-      <rect y="84" width="160" height="6" fill="#1b0f10" />
-      <rect y="84" width="160" height="1" fill="#4a2427" />
+      {/* stadium: light towers, stands, and the field */}
+      {[126].map(x => (
+        <g key={x}>
+          <rect x={x - 10} y="14" width="24" height="26" fill="#f2e9dc" opacity=".07" />
+          <rect x={x - 4} y="20" width="12" height="7" fill="#1b0f10" />
+          {[0, 3, 6, 9].map(d => <rect key={d} x={x - 3 + d} y="21" width="2" height="2" fill="#f2e9dc" />)}
+          {[0, 3, 6, 9].map(d => <rect key={d} x={x - 3 + d} y="24" width="2" height="2" fill="#f2e9dc" />)}
+          <rect x={x + 1} y="27" width="2" height="49" fill="#1b0f10" />
+        </g>
+      ))}
+      <rect y="70" width="160" height="6" fill="#241315" />
+      {Array.from({ length: 40 }, (_, i) => <rect key={i} x={i * 4 + 1} y={i % 2 ? 71 : 73} width="2" height="2" fill={i % 3 ? '#6e2a26' : '#d9c08a'} opacity=".55" />)}
+      <rect y="76" width="160" height="14" fill="#2b3a26" />
+      <rect y="76" width="160" height="1" fill="#f2e9dc" opacity=".6" />
+      {[20, 40, 60, 80, 100, 120, 140].map(x => <rect key={x} x={x} y="77" width="1" height="13" fill="#f2e9dc" opacity=".35" />)}
     </svg>
   );
 }
@@ -121,14 +134,14 @@ function Home({ go, focusMenu }) {
       <Skyline />
       <div className="home-copy">
         <p className="kicker">{contact.business}</p>
-        <h1>Level up how your business runs.</h1>
+        <h1>Build a winning game plan for your tech.</h1>
         <p className="lede">
           IT consulting from Aaron Daniels Jr. Project management, automation and AI, web development,
           and application support. No project is too small or too large.
         </p>
         <div className="cta-row">
-          <button className="btn btn-hot" onClick={() => go('save')}>▶ Start a quest</button>
-          <button className="btn btn-ghost" onClick={() => go('quests')}>See the quests</button>
+          <button className="btn btn-hot" onClick={() => go('kickoff')}>▶ Kick off a project</button>
+          <button className="btn btn-ghost" onClick={() => go('playbook')}>See the playbook</button>
         </div>
       </div>
       <div className="guide">
@@ -182,17 +195,17 @@ function QuestsPanel({ go }) {
       <div className="qdetail win" id="quest-detail" role="tabpanel" aria-labelledby={`qt-${q.id}`}>
         <h2>{q.name}</h2>
         <dl>
-          <dt>Objective</dt>
+          <dt>The challenge</dt>
           <dd>{q.objective}</dd>
-          <dt>Loot you keep</dt>
+          <dt>What you get</dt>
           <dd>
             <ul>{q.loot.map(l => <li key={l}>{l}</li>)}</ul>
           </dd>
-          <dt>Already cleared</dt>
+          <dt>Track record</dt>
           <dd>{q.proof}</dd>
         </dl>
         <p className="chips">{q.skills.map(s => <span key={s}>{s}</span>)}</p>
-        <button className="btn btn-hot" onClick={() => go('save', q.service)}>▶ Accept this quest</button>
+        <button className="btn btn-hot" onClick={() => go('kickoff', q.service)}>▶ Run this play</button>
       </div>
     </div>
   );
@@ -203,11 +216,11 @@ function LogPanel() {
     <ol className="log">
       {adventures.map(a => (
         <li key={a.title} className="win entry">
-          <p className="tag">{a.quest}</p>
+          <p className="tag">{a.play}</p>
           <h2>{a.title}</h2>
           <p className="where">{a.where}</p>
           <p>{a.text}</p>
-          <p className="reward"><Sprite name="gem" size={14} /> <span><b>Reward:</b> {a.reward}</span></p>
+          <p className="reward"><Sprite name="trophy" size={14} /> <span><b>Final score:</b> {a.score}</span></p>
         </li>
       ))}
     </ol>
@@ -228,7 +241,7 @@ function RoutePanel({ go }) {
           </li>
         ))}
       </ol>
-      <button className="btn btn-hot" onClick={() => go('save')}>▶ Book the discovery call</button>
+      <button className="btn btn-hot" onClick={() => go('kickoff')}>▶ Book the scouting call</button>
     </>
   );
 }
@@ -276,8 +289,8 @@ function PlayerPanel() {
           <div className="avatar"><PixelPortrait /></div>
           <div>
             <h2>{player.name}</h2>
-            <p className="cls">{player.cls}</p>
-            <p className="lv">LV {player.level} <small>years in the field</small></p>
+            <p className="cls"><span className="sr-only">Position: </span>{player.cls}</p>
+            <p className="lv">{player.level}+ <small>seasons in the field</small></p>
             <p className="where">{contact.base}</p>
           </div>
         </div>
@@ -297,7 +310,7 @@ function PlayerPanel() {
             </li>
           ))}
         </ul>
-        <h2>Badges</h2>
+        <h2>Trophy case</h2>
         <ul className="badges">
           {player.badges.map(b => (
             <li key={b.name}>
@@ -361,7 +374,7 @@ function A11yPanel({ go }) {
           : ' Use the contact form, or the email address listed there once it is published.'}{' '}
         We aim to respond within 2 business days.
       </p>
-      <button className="btn btn-hot" onClick={() => go('save')}>Report a problem</button>
+      <button className="btn btn-hot" onClick={() => go('kickoff')}>Report a problem</button>
       <p className="where">Last reviewed: December 2026</p>
     </div>
   );
@@ -391,12 +404,12 @@ function SavePanel({ preset }) {
       formRef.current?.querySelector(`[name="${Object.keys(er)[0]}"]`)?.focus();
       return;
     }
-    const subject = `New quest: ${f.get('kind')} (${f.get('name')})`;
+    const subject = `New project: ${f.get('kind')} (${f.get('name')})`;
     const body = [
       `Name: ${f.get('name')}`,
       `Email: ${f.get('email')}`,
       `Organization: ${f.get('org') || '-'}`,
-      `Quest type: ${f.get('kind')}`,
+      `Looking for: ${f.get('kind')}`,
       '',
       f.get('msg'),
     ].join('\n');
@@ -409,7 +422,7 @@ function SavePanel({ preset }) {
   return (
     <div className="save">
       <form className="win form" onSubmit={submit} noValidate ref={formRef} aria-labelledby="form-title">
-        <h2 id="form-title">Tell me about your quest</h2>
+        <h2 id="form-title">Tell me about your project</h2>
         <p className="req-note">Fields marked <span aria-hidden="true">*</span><span className="sr-only">with an asterisk</span> are required.</p>
         {Object.keys(errors).length > 0 && (
           <div className="err-sum" role="alert">
@@ -420,7 +433,7 @@ function SavePanel({ preset }) {
         <Field id="name" label="Your name" req error={errors.name}><input id="f-name" name="name" autoComplete="name" {...ariaFor('name', errors)} /></Field>
         <Field id="email" label="Email" req error={errors.email}><input id="f-email" name="email" type="email" autoComplete="email" {...ariaFor('email', errors)} /></Field>
         <Field id="org" label="Organization" hint="Optional"><input id="f-org" name="org" autoComplete="organization" aria-describedby="h-org" /></Field>
-        <Field id="kind" label="Quest type">
+        <Field id="kind" label="What do you need?">
           <select id="f-kind" name="kind" defaultValue={preset || quests[0].service}>
             {quests.map(q => <option key={q.id}>{q.service}</option>)}
           </select>
@@ -428,12 +441,12 @@ function SavePanel({ preset }) {
         <Field id="msg" label="What's going on?" req error={errors.msg} hint="The problem, rough timeline, and anything I should know.">
           <textarea id="f-msg" name="msg" rows={4} {...ariaFor('msg', errors, true)} />
         </Field>
-        <button className="btn btn-hot" type="submit">▶ Save &amp; send</button>
+        <button className="btn btn-hot" type="submit">▶ Send it</button>
         {sent && (
           <p className="saved" role="status">
             {contact.email
               ? `Your email app should open with everything filled in. If it didn't, write to ${contact.email}.`
-              : 'Game saved! (Preview only: the contact form gets connected once contact details are added.)'}
+              : 'Ball is in our court! (Preview only: the contact form gets connected once contact details are added.)'}
           </p>
         )}
       </form>
@@ -446,9 +459,9 @@ function SavePanel({ preset }) {
         </ul>
         <p className="open-door">Not sure if your project fits? Send it anyway. No project is too small or too large, and I'll tell you honestly what can be done.</p>
         {contact.booking ? (
-          <a className="btn btn-ghost" href={contact.booking} target="_blank" rel="noreferrer">Book a 30-minute call</a>
+          <a className="btn btn-ghost" href={contact.booking} target="_blank" rel="noreferrer">Book a 30-minute scouting call</a>
         ) : (
-          <p className="note">A booking link for the free discovery call goes here.</p>
+          <p className="note">A booking link for the free scouting call goes here.</p>
         )}
         <p className="where">{contact.base}</p>
       </aside>
@@ -462,7 +475,7 @@ export default function App() {
   const [preset, setPreset] = useState('');
   const menuRefs = useRef({});
   const headRef = useRef(null);
-  const lastView = useRef('quests');
+  const lastView = useRef('playbook');
 
   const [motion, setMotion] = useState(() => {
     try { return localStorage.getItem(MOTION_KEY) !== 'off'; } catch { return true; }
@@ -525,12 +538,12 @@ export default function App() {
 
   const cur = [...menu, A11Y].find(m => m.id === view);
   const panels = {
-    quests: <QuestsPanel go={go} />,
-    log: <LogPanel />,
-    route: <RoutePanel go={go} />,
-    guild: <GuildPanel />,
-    player: <PlayerPanel />,
-    save: <SavePanel preset={preset} key={preset} />,
+    playbook: <QuestsPanel go={go} />,
+    highlights: <LogPanel />,
+    gameplan: <RoutePanel go={go} />,
+    fanmail: <GuildPanel />,
+    stats: <PlayerPanel />,
+    kickoff: <SavePanel preset={preset} key={preset} />,
     accessibility: <A11yPanel go={go} />,
   };
 
@@ -539,7 +552,7 @@ export default function App() {
       <a className="skip" href="#screen">Skip to content</a>
       <header className="hud">
         <a className="logo" href="./" onClick={e => { e.preventDefault(); back(); }}>
-          <Sprite name="gem" size={22} />
+          <Sprite name="ball" size={22} />
           <span>ADJR<em>consulting</em></span>
         </a>
         <nav className="hud-links" aria-label="Site">
@@ -547,7 +560,7 @@ export default function App() {
           <button className="motion" aria-pressed={motion} onClick={() => setMotion(v => !v)}>
             Animations: {motion ? 'on' : 'off'}
           </button>
-          <button className="btn btn-hot sm" onClick={() => go('save')}>▶ Start a quest</button>
+          <button className="btn btn-hot sm" onClick={() => go('kickoff')}>▶ Kick off a project</button>
         </nav>
       </header>
 

@@ -14,19 +14,19 @@ export const contact = {
 
 // Guide character lines on the home screen.
 export const intro = [
-  "Hey, traveler! I'm PAM. Aaron sent me to show you around.",
-  'Aaron has spent 9+ years connecting systems, automating busywork, and shipping software people actually use.',
-  'Pick something from the menu. Arrow keys, a click, or a tap all work.',
-  "When you're ready, head to the SAVE POINT and tell us about your quest.",
+  "Welcome to the field! I'm Coach PAM. Aaron asked me to walk you through the playbook.",
+  'Aaron has 9+ seasons of experience connecting systems, automating busywork, and shipping software people actually use.',
+  'Pick a play from the menu. Arrow keys, a click, or a tap all work.',
+  "When you're ready, head to KICKOFF and tell us about your project.",
 ];
 
 export const menu = [
-  { id: 'quests', label: 'QUESTS', hint: 'Services', icon: 'sword', blurb: 'What I can take on for you.' },
-  { id: 'log', label: 'ADVENTURE LOG', hint: 'Selected work', icon: 'book', blurb: 'Quests already cleared, with results.' },
-  { id: 'route', label: 'THE ROUTE', hint: 'How we work', icon: 'flag', blurb: 'From first call to launch and beyond.' },
-  { id: 'guild', label: 'GUILD TALK', hint: 'Testimonials', icon: 'bubble', blurb: 'What clients say.' },
-  { id: 'player', label: 'PLAYER CARD', hint: 'About Aaron', icon: 'card', blurb: 'Stats, badges, and the full portfolio.' },
-  { id: 'save', label: 'SAVE POINT', hint: 'Contact', icon: 'gem', blurb: 'Start a conversation.' },
+  { id: 'playbook', label: 'PLAYBOOK', hint: 'Services', icon: 'clipboard', blurb: 'What I can take on for you.' },
+  { id: 'highlights', label: 'HIGHLIGHT REEL', hint: 'Selected work', icon: 'film', blurb: 'Past wins, with results.' },
+  { id: 'gameplan', label: 'GAME PLAN', hint: 'How we work', icon: 'flag', blurb: 'From first call to launch and beyond.' },
+  { id: 'fanmail', label: 'FAN MAIL', hint: 'Testimonials', icon: 'bubble', blurb: 'What clients say.' },
+  { id: 'stats', label: 'ROOKIE CARD', hint: 'About & stats', icon: 'card', blurb: 'Stats, trophies, and the full portfolio.' },
+  { id: 'kickoff', label: 'KICKOFF', hint: 'Contact', icon: 'whistle', blurb: 'Start a conversation.' },
 ];
 
 export const quests = [
@@ -105,16 +105,16 @@ export const quests = [
   },
   {
     id: 'other',
-    name: 'Side Quest: Something Else',
+    name: 'Wild Card: Something Else',
     service: 'Something else',
-    icon: 'gem',
+    icon: 'trophy',
     objective: "Your project doesn't fit a box, or you're not sure what it needs yet. Bring it anyway.",
     loot: [
       'An honest read on whether and how it can be done',
       'A plan sized to your budget and timeline',
       'A straight answer, even if the answer is "start smaller"',
     ],
-    proof: 'No quest is too small or too large. A quick fix and a full platform build both start with the same conversation.',
+    proof: 'No project is too small or too large. A quick fix and a full platform build both start with the same conversation.',
     skills: ['Any size', 'Any industry', 'Remote friendly'],
   },
 ];
@@ -123,45 +123,45 @@ export const adventures = [
   {
     title: 'Research Help Assistant',
     where: 'Research organization',
-    quest: 'Automation & AI',
-    reward: '40% fewer help desk tickets, emails, and Teams messages',
+    play: 'Automation & AI',
+    score: '40% fewer help desk tickets, emails, and Teams messages',
     text: 'A chatbot grounded in a secure SharePoint knowledge base answers policy and how-to questions for the research community.',
   },
   {
     title: 'Document Triage Agent',
     where: 'Research intake team',
-    quest: 'Automation & AI',
-    reward: 'High-confidence submissions clear automatically; edge cases go to a reviewer',
+    play: 'Automation & AI',
+    score: 'High-confidence submissions clear automatically; edge cases go to a reviewer',
     text: 'An AI agent scores research documents against trained benchmarks to speed up intake.',
   },
   {
     title: 'Salesforce Platform Build-Out',
     where: 'Higher-education department',
-    quest: 'Project Rescue & Rollout',
-    reward: '20 staff and 500+ users moved to one platform',
+    play: 'Project Rescue & Rollout',
+    score: '20 staff and 500+ users moved to one platform',
     text: 'Replaced a legacy technology-transfer system end to end: requirements, migration, integrations, and adoption.',
   },
   {
     title: 'Client Websites, Rebuilt & Moved',
     where: 'Small business clients',
-    quest: 'Web Builds & Migrations',
-    reward: 'Off Bluehost and onto AWS before the hosting deadline',
+    play: 'Web Builds & Migrations',
+    score: 'Off Bluehost and onto AWS before the hosting deadline',
     text: 'Modern React rebuilds for a travel agency and a family-law practice, each with a no-code admin the owner can use.',
   },
   {
     title: 'Executive Analytics Platform',
     where: 'Finance and leadership reporting',
-    quest: 'Data & Dashboards',
-    reward: 'Manual data handling removed from financial reporting',
+    play: 'Data & Dashboards',
+    score: 'Manual data handling removed from financial reporting',
     text: 'Automated HCM-to-finance integrations with Azure Data Factory, Snowflake, and Python, feeding leadership dashboards.',
   },
 ];
 
 export const route = [
-  { name: 'Discovery call', icon: 'bubble', text: 'A free 30-minute call. You describe the problem; I ask a lot of questions.' },
-  { name: 'Quest plan', icon: 'book', text: 'A written scope, timeline, and quote, so you know exactly what you are getting.' },
-  { name: 'Build', icon: 'sword', text: 'Short cycles with demos, so you see progress early and can steer.' },
-  { name: 'Level up', icon: 'gem', text: 'Launch, training, and docs, plus optional ongoing support.' },
+  { name: 'Scouting call', icon: 'bubble', text: 'A free 30-minute call. You describe the problem; I ask a lot of questions.' },
+  { name: 'Game plan', icon: 'clipboard', text: 'A written scope, timeline, and quote, so you know exactly what you are getting.' },
+  { name: 'Game day', icon: 'ball', text: 'Short cycles with demos, so you see progress early and can steer.' },
+  { name: 'Season support', icon: 'trophy', text: 'Launch, training, and docs, plus optional ongoing support.' },
 ];
 
 // Placeholder slots: replace with real client quotes. Never invent these.

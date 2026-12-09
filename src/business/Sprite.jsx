@@ -14,10 +14,10 @@ const PAL = {
 
 const SPRITES = {
   pam: [
-    '.......kk.......',
-    '.......gk.......',
+    '................',
     '.....kkkkkk.....',
-    '....kbbbbbbk....',
+    '....krrrrrrk....',
+    '...krrrrrrrrkkk.',
     '...kbbbbbbbbk...',
     '...kbkkkkkkbk...',
     '...kbkswkswbk...',
@@ -32,10 +32,10 @@ const SPRITES = {
     '.....kk..kk.....',
   ],
   pamBlink: [
-    '.......kk.......',
-    '.......gk.......',
+    '................',
     '.....kkkkkk.....',
-    '....kbbbbbbk....',
+    '....krrrrrrk....',
+    '...krrrrrrrrkkk.',
     '...kbbbbbbbbk...',
     '...kbkkkkkkbk...',
     '...kbkkkkkkbk...',
@@ -59,6 +59,11 @@ const SPRITES = {
   window: ['kkkkkkkk', 'krrrrrrk', 'kkkkkkkk', 'kbbbbbbk', 'kbsbbbbk', 'kbbbggbk', 'kbbbbbbk', 'kkkkkkkk'],
   chart: ['k.......', 'k.....r.', 'k...g.r.', 'k...g.r.', 'k.s.g.r.', 'k.s.g.r.', 'k.s.g.r.', 'kkkkkkkk'],
   shield: ['kkkkkkkk', 'krrrbbbk', 'krrrbbbk', 'kbbbrrrk', 'kbbbrrrk', '.kbbrrk.', '..kbrk..', '...kk...'],
+  clipboard: ['..kkkk..', 'kkgkkgkk', 'kbbbbbbk', 'kbrbkbbk', 'kbbrbbbk', 'kbrbkbbk', 'kbbbbbbk', 'kkkkkkkk'],
+  film: ['kkkkkkkk', 'kbkbkbkk', 'kkkkkkkk', 'krrgrrrk', 'krggrrrk', 'kkkkkkkk', 'kbkbkbkk', 'kkkkkkkk'],
+  whistle: ['........', '..kkkkkk', 'kkbbbbbk', 'kbbkkbbk', 'kbbkkbbk', 'kkbbbbk.', '.kkkkk..', '........'],
+  trophy: ['.kkkkkk.', 'kkgwggkk', 'k.gggg.k', '.kggggk.', '..kggk..', '...kk...', '..kggk..', '.kkkkkk.'],
+  ball: ['..kkkk..', '.krrrrk.', 'krrbrrrk', 'krbbbrrk', 'krrbrrrk', 'krrrrbrk', '.krrrrk.', '..kkkk..'],
   medal: ['.kk..kk.', '.kr..rk.', '..krrk..', '..kkkk..', '.kxxxxk.', 'kxxwxxxk', 'kxxxxxxk', '.kkkkkk.'],
 };
 
